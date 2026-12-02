@@ -1,0 +1,38 @@
+# Single source of truth for the corpus (PRD §4).
+# Nothing else in the codebase may contain a source URL literal.
+# Rule: scrape ONLY these pages. Never follow internal links.
+
+amc: HDFC Mutual Fund
+allowed_host: groww.in
+allowed_prefix: https://groww.in/mutual-funds/
+
+pages:
+  - slug: amc-overview
+    kind: amc
+    title: HDFC Mutual Fund — AMC overview
+    scheme: HDFC Mutual Fund (AMC)
+    url: https://groww.in/mutual-funds/amc/hdfc-mutual-funds
+
+  - slug: hdfc-large-cap-direct-growth
+    kind: scheme
+    title: HDFC Large Cap Fund Direct Growth
+    scheme: HDFC Large Cap Fund Direct Growth
+    url: https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth
+
+  - slug: hdfc-flexi-cap-direct-growth
+    kind: scheme
+    title: HDFC Flexi Cap Fund Direct Growth
+    scheme: HDFC Flexi Cap Fund Direct Growth
+    url: https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth
+
+  - slug: hdfc-elss-tax-saver-direct-growth
+    kind: scheme
+    title: HDFC ELSS Tax Saver Fund Direct Plan Growth
+    scheme: HDFC ELSS Tax Saver Fund Direct Plan Growth
+    url: https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth
+
+  - slug: hdfc-mid-cap-direct-growth
+    kind: scheme
+    title: HDFC Mid Cap Fund Direct Growth
+    scheme: HDFC Mid Cap Fund Direct Growth
+    url: https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth

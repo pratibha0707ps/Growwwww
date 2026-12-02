@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Facts-only FAQ assistant for HDFC Mutual Fund schemes, sourced from five official Groww pages."
+    />
+    <title>Groww MF FAQ — HDFC Mutual Fund facts</title>
+    <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#message">Skip to the question box</a>
+
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">G</span>
+          <div class="brand-copy">
+            <h1>Groww MF FAQ</h1>
+            <p>HDFC Mutual Fund · official pages only</p>
+          </div>
+        </div>
+        <span class="header-badge">Facts-only</span>
+      </header>
+
+      <main
+        id="transcript"
+        class="transcript"
+        aria-live="polite"
+        aria-relevant="additions text"
+        aria-busy="false"
+      >
+        <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+          <h2 id="welcome-title">
+            Hi! Ask me anything factual about HDFC mutual fund schemes.
+          </h2>
+          <p class="welcome-copy">
+            Expense ratios, exit loads, minimum SIPs, ELSS lock-in, riskometer and
+            benchmarks — straight from the official pages.
+          </p>
+
+          <div class="examples-card">
+            <p class="examples-label" id="examples-label">Try one of these</p>
+            <ul class="examples" id="examples" aria-labelledby="examples-label">
+              <li class="examples-placeholder">Loading example questions…</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <form id="composer" class="composer" autocomplete="off" novalidate>
+        <div class="composer-row">
+          <label class="sr-only" for="message">Ask a factual question</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="1"
+            maxlength="500"
+            placeholder="Ask a factual question…"
+            enterkeyhint="send"
+            spellcheck="false"
+          ></textarea>
+          <button id="send" class="send" type="submit">Send</button>
+        </div>
+
+        <div class="composer-meta">
+          <p id="disclaimer" class="disclaimer">Facts-only. No investment advice.</p>
+          <button
+            id="sources-toggle"
+            class="sources-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="sources-panel"
+          >
+            Sources
+          </button>
+        </div>
+
+        <p id="error-hint" class="error-hint" role="alert" hidden></p>
+
+        <section
+          id="sources-panel"
+          class="sources-panel"
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="sources-heading"
+          hidden
+        >
+          <div class="sources-head">
+            <h2 id="sources-heading">Sources</h2>
+            <button
+              id="sources-close"
+              class="sources-close"
+              type="button"
+              aria-label="Close sources"
+            >
+              ×
+            </button>
+          </div>
+          <p class="sources-note">
+            Answers use only these five official Groww pages. Internal links are
+            never followed.
+          </p>
+          <ul id="sources-list" class="sources-list">
+            <li class="sources-placeholder">Loading sources…</li>
+          </ul>
+        </section>
+      </form>
+    </div>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>

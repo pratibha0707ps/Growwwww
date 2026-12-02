@@ -1,0 +1,91 @@
+#!/bin/sh
+# Task runner. Mirrors the Makefile, for machines where `make` needs Xcode CLT.
+# Usage: ./groww <command>
+set -e
+cd "$(dirname "$0")"
+PATH="$HOME/.local/bin:$PATH"
+export PATH
+PY=.venv/bin/python
+
+usage() {
+  cat <<'EOF'
+Usage: ./groww <command>
+
+  install      Create .venv (Python 3.12) and install requirements
+  venv         Create .venv only
+  dev          Run the API with reload on http://localhost:8000
+  ingest       Build corpus artifacts (Phase 1–3: load, chunk, embed)
+  ask "..."    Retrieval probe (Stage 4)
+  answer "..." Answer probe with guardrails (Stage 5)
+  demo         Run the 12-question live demo against a running API
+  drill        PII or resilience drill: ./groww drill pii|resilience
+  test         Run pytest
+  lint         Run ruff
+  check-model  Verify GROQ_MODEL against the live Groq API
+EOF
+}
+
+case "${1:-help}" in
+  venv)
+    [ -x "$PY" ] || uv venv --python 3.12 .venv
+    ;;
+  install)
+    [ -x "$PY" ] || uv venv --python 3.12 .venv
+    uv pip install --python "$PY" -r requirements.txt
+    ;;
+  dev)
+    exec "$PY" -m uvicorn src.api.main:app --reload --port 8000
+    ;;
+  ingest)
+    shift
+    exec "$PY" -m src.ingest "$@"
+    ;;
+  ask)
+    shift
+    [ -n "$*" ] || { echo 'usage: ./groww ask "<question>"' >&2; exit 1; }
+    exec "$PY" -m src.stages.retriever --query "$*"
+    ;;
+  answer)
+    shift
+    [ -n "$*" ] || { echo 'usage: ./groww answer "<question>"' >&2; exit 1; }
+    exec "$PY" -m src.stages.generator --query "$*"
+    ;;
+  demo)
+    shift
+    exec "$PY" scripts/demo.py "$@"
+    ;;
+  drill)
+    shift
+    case "${1:-}" in
+      pii)
+        shift
+        exec "$PY" scripts/pii_drill.py "$@"
+        ;;
+      resilience)
+        shift
+        exec "$PY" scripts/resilience_drill.py "$@"
+        ;;
+      *)
+        echo 'usage: ./groww drill pii|resilience' >&2
+        exit 1
+        ;;
+    esac
+    ;;
+  test)
+    exec "$PY" -m pytest
+    ;;
+  lint)
+    exec "$PY" -m ruff check .
+    ;;
+  check-model)
+    exec "$PY" scripts/check_groq_model.py
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  *)
+    echo "unknown command: $1" >&2
+    usage >&2
+    exit 1
+    ;;
+esac
